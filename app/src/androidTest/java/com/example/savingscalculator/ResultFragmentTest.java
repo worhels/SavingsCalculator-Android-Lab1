@@ -44,8 +44,8 @@ public class ResultFragmentTest {
             }
         };
         Intent currencyIntent = new Intent(InstrumentationRegistryProvider.context(), CurrencyActivity.class)
-                .putExtra(SavingsCalculationService.EXTRA_INCOME, 10000d)
-                .putExtra(SavingsCalculationService.EXTRA_SHARE, 0.5);
+                .putExtra(SavingsCalculationExecutor.EXTRA_INCOME, 10000d)
+                .putExtra(SavingsCalculationExecutor.EXTRA_SHARE, 0.5);
         try (ActivityScenario<CurrencyActivity> scenario = ActivityScenario.launch(currencyIntent)) {
             InstrumentationRegistry.getInstrumentation().runOnMainSync(() -> repository.begin(
                     java.util.UUID.randomUUID().toString(), "EUR", 10000d, 0.5d));
@@ -108,10 +108,10 @@ public class ResultFragmentTest {
         assertTrue(state.result.financialResult > 0);
 
         Intent resultIntent = new Intent(InstrumentationRegistryProvider.context(), ResultActivity.class)
-                .putExtra(SavingsCalculationService.EXTRA_REQUEST_ID, state.requestId)
-                .putExtra(SavingsCalculationService.EXTRA_CURRENCY, state.currency)
-                .putExtra(SavingsCalculationService.EXTRA_INCOME, state.monthlyIncome)
-                .putExtra(SavingsCalculationService.EXTRA_SHARE, state.share);
+                .putExtra(SavingsCalculationExecutor.EXTRA_REQUEST_ID, state.requestId)
+                .putExtra(SavingsCalculationExecutor.EXTRA_CURRENCY, state.currency)
+                .putExtra(SavingsCalculationExecutor.EXTRA_INCOME, state.monthlyIncome)
+                .putExtra(SavingsCalculationExecutor.EXTRA_SHARE, state.share);
         try (ActivityScenario<ResultActivity> scenario = ActivityScenario.launch(resultIntent)) {
             scenario.onActivity(activity -> assertEquals(activity.getString(R.string.sc_result_profit),
                     ((TextView) activity.findViewById(R.id.result_status)).getText().toString()));

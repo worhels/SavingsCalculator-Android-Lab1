@@ -14,4 +14,10 @@ public class MainActivity extends AppCompatActivity {
                 startActivity(new Intent(this, IncomeActivity.class)));
         findViewById(R.id.button_exit).setOnClickListener(view -> finish());
     }
+
+    @Override
+    protected void onDestroy() {
+        if (isFinishing()) CalculationRepository.getInstance().shutdown();
+        super.onDestroy();
+    }
 }

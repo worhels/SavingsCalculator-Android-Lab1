@@ -1,0 +1,11 @@
+12-02 21:24:47.231 10902 10902 D SavingsCalcExec: ExecutorService created
+12-02 21:24:47.231 10902 10902 D SavingsCalcExec: Task queued; requestId=074dbb40-0951-4c16-9f2f-ff9087c03ff4, generation=1
+12-02 21:24:47.231 10902 12787 D SavingsCalcExec: Calculation started on savings-calculation-1
+12-02 21:24:47.232 10902 12787 D SavingsCalcExec: Loading exchange rates from assets/exchange_rates.txt
+12-02 21:24:47.233 10902 12787 D SavingsCalcExec: Calculation succeeded; requestId=074dbb40-0951-4c16-9f2f-ff9087c03ff4
+12-02 21:24:47.243 10902 10902 D SavingsCalcExec: Publishing result on main
+12-02 21:25:11.079 10902 10902 D SavingsCalcExec: Task queued; requestId=4794988e-4642-4765-ba1e-c4d8d37a6401, generation=2
+12-02 21:25:11.079 10902 12787 D SavingsCalcExec: Calculation started on savings-calculation-1
+12-02 21:25:11.079 10902 12787 D SavingsCalcExec: Loading exchange rates from assets/exchange_rates.txt
+12-02 21:25:11.080 10902 12787 D SavingsCalcExec: Calculation succeeded; requestId=4794988e-4642-4765-ba1e-c4d8d37a6401
+12-02 21:25:11.094 10902 10902 D SavingsCalcExec: Publishing result on main

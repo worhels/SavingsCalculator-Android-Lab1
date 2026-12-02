@@ -38,8 +38,8 @@ public class IncomeActivity extends AppCompatActivity {
                 return;
             }
             Intent next = new Intent(this, CurrencyActivity.class)
-                    .putExtra(SavingsCalculationService.EXTRA_INCOME, parse(income))
-                    .putExtra(SavingsCalculationService.EXTRA_SHARE, parse(share));
+                    .putExtra(SavingsCalculationExecutor.EXTRA_INCOME, parse(income))
+                    .putExtra(SavingsCalculationExecutor.EXTRA_SHARE, parse(share));
             button.setEnabled(false);
             WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
                     .hide(WindowInsetsCompat.Type.ime());

@@ -1,0 +1,19 @@
+Tracked changes (status and path):
+M	README.md
+M	app/src/androidTest/java/com/example/savingscalculator/ConstraintLayoutOrientationTest.java
+M	app/src/androidTest/java/com/example/savingscalculator/ResultFragmentTest.java
+M	app/src/androidTest/java/com/example/savingscalculator/StateRestorationTest.java
+M	app/src/main/AndroidManifest.xml
+M	app/src/main/java/com/example/savingscalculator/CalculationRepository.java
+M	app/src/main/java/com/example/savingscalculator/CalculationState.java
+M	app/src/main/java/com/example/savingscalculator/CurrencyActivity.java
+M	app/src/main/java/com/example/savingscalculator/IncomeActivity.java
+M	app/src/main/java/com/example/savingscalculator/MainActivity.java
+M	app/src/main/java/com/example/savingscalculator/ResultActivity.java
+D	app/src/main/java/com/example/savingscalculator/SavingsCalculationService.java
+M	app/src/main/res/values/sc_strings.xml
+M	app/src/test/java/com/example/savingscalculator/SavingsCalculatorTest.java
+Added, not yet tracked:
+app/src/androidTest/java/com/example/savingscalculator/SavingsCalculationExecutorInstrumentedTest.java
+app/src/main/java/com/example/savingscalculator/SavingsCalculationExecutor.java
+docs/lab3_architecture.md

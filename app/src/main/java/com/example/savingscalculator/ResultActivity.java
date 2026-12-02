@@ -23,10 +23,10 @@ public class ResultActivity extends AppCompatActivity implements CalculationObse
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_result);
-        requestId = getIntent().getStringExtra(SavingsCalculationService.EXTRA_REQUEST_ID);
-        currency = getIntent().getStringExtra(SavingsCalculationService.EXTRA_CURRENCY);
-        income = getIntent().getDoubleExtra(SavingsCalculationService.EXTRA_INCOME, Double.NaN);
-        share = getIntent().getDoubleExtra(SavingsCalculationService.EXTRA_SHARE, Double.NaN);
+        requestId = getIntent().getStringExtra(SavingsCalculationExecutor.EXTRA_REQUEST_ID);
+        currency = getIntent().getStringExtra(SavingsCalculationExecutor.EXTRA_CURRENCY);
+        income = getIntent().getDoubleExtra(SavingsCalculationExecutor.EXTRA_INCOME, Double.NaN);
+        share = getIntent().getDoubleExtra(SavingsCalculationExecutor.EXTRA_SHARE, Double.NaN);
         findViewById(R.id.button_result_ok).setOnClickListener(view -> returnHome());
         findViewById(R.id.button_result_retry).setOnClickListener(view -> startCalculationAgain());
         CalculationState current = CalculationRepository.getInstance().getCurrent();
@@ -67,6 +67,12 @@ public class ResultActivity extends AppCompatActivity implements CalculationObse
             status.setText(R.string.sc_calculation_error);
             status.setTextColor(ContextCompat.getColor(this, R.color.sc_error));
             findViewById(R.id.button_result_retry).setVisibility(View.VISIBLE);
+        } else if (state.status == CalculationState.Status.CANCELLED) {
+            progress.setVisibility(View.GONE);
+            table.setVisibility(View.GONE);
+            status.setText(R.string.sc_calculation_cancelled);
+            status.setTextColor(ContextCompat.getColor(this, R.color.sc_error));
+            findViewById(R.id.button_result_retry).setVisibility(View.VISIBLE);
         } else if (state.status == CalculationState.Status.SUCCESS) {
             progress.setVisibility(View.GONE);
             table.setVisibility(View.VISIBLE);
@@ -105,15 +111,11 @@ public class ResultActivity extends AppCompatActivity implements CalculationObse
 
     private void startCalculationAgain() {
         findViewById(R.id.button_result_retry).setEnabled(false);
-        CalculationRepository.getInstance().begin(requestId, currency, income, share);
-        startService(new Intent(this, SavingsCalculationService.class)
-                .putExtra(SavingsCalculationService.EXTRA_REQUEST_ID, requestId)
-                .putExtra(SavingsCalculationService.EXTRA_INCOME, income)
-                .putExtra(SavingsCalculationService.EXTRA_SHARE, share)
-                .putExtra(SavingsCalculationService.EXTRA_CURRENCY, currency));
+        CalculationRepository.getInstance().calculate(this, requestId, currency, income, share);
     }
 
     private void returnHome() {
+        CalculationRepository.getInstance().cancel(requestId);
         Intent home = new Intent(this, MainActivity.class)
                 .addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP | Intent.FLAG_ACTIVITY_SINGLE_TOP);
         startActivity(home);

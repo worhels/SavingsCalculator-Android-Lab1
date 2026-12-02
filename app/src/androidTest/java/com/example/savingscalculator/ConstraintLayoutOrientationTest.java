@@ -52,8 +52,8 @@ public class ConstraintLayoutOrientationTest {
 
         Intent currencyIntent = new Intent(InstrumentationRegistry.getInstrumentation().getTargetContext(),
                 CurrencyActivity.class)
-                .putExtra(SavingsCalculationService.EXTRA_INCOME, 10000d)
-                .putExtra(SavingsCalculationService.EXTRA_SHARE, 0.5d);
+                .putExtra(SavingsCalculationExecutor.EXTRA_INCOME, 10000d)
+                .putExtra(SavingsCalculationExecutor.EXTRA_SHARE, 0.5d);
         try (ActivityScenario<CurrencyActivity> scenario = ActivityScenario.launch(currencyIntent)) {
             scenario.onActivity(activity -> activity.findViewById(R.id.radio_eur).performClick());
             rotate(scenario, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE,
@@ -77,10 +77,10 @@ public class ConstraintLayoutOrientationTest {
         });
         Intent resultIntent = new Intent(InstrumentationRegistry.getInstrumentation().getTargetContext(),
                 ResultActivity.class)
-                .putExtra(SavingsCalculationService.EXTRA_REQUEST_ID, requestId)
-                .putExtra(SavingsCalculationService.EXTRA_CURRENCY, "USD")
-                .putExtra(SavingsCalculationService.EXTRA_INCOME, 10000d)
-                .putExtra(SavingsCalculationService.EXTRA_SHARE, 0.5d);
+                .putExtra(SavingsCalculationExecutor.EXTRA_REQUEST_ID, requestId)
+                .putExtra(SavingsCalculationExecutor.EXTRA_CURRENCY, "USD")
+                .putExtra(SavingsCalculationExecutor.EXTRA_INCOME, 10000d)
+                .putExtra(SavingsCalculationExecutor.EXTRA_SHARE, 0.5d);
         try (ActivityScenario<ResultActivity> scenario = ActivityScenario.launch(resultIntent)) {
             rotate(scenario, ActivityInfo.SCREEN_ORIENTATION_LANDSCAPE,
                     Configuration.ORIENTATION_LANDSCAPE);

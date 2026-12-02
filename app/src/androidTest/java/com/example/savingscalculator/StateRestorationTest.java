@@ -15,8 +15,8 @@ import static org.junit.Assert.assertEquals;
 public class StateRestorationTest {
     @Test public void currencyChoiceAndIncomeParametersSurviveActivityRecreation() {
         Intent intent = new Intent(InstrumentationRegistryProvider.context(), CurrencyActivity.class)
-                .putExtra(SavingsCalculationService.EXTRA_INCOME, 12345.67)
-                .putExtra(SavingsCalculationService.EXTRA_SHARE, 0.25);
+                .putExtra(SavingsCalculationExecutor.EXTRA_INCOME, 12345.67)
+                .putExtra(SavingsCalculationExecutor.EXTRA_SHARE, 0.25);
         try (ActivityScenario<CurrencyActivity> scenario = ActivityScenario.launch(intent)) {
             scenario.onActivity(activity -> ((RadioGroup) activity.findViewById(R.id.group_currency))
                     .check(R.id.radio_eur));
@@ -25,9 +25,9 @@ public class StateRestorationTest {
                 assertEquals(R.id.radio_eur,
                         ((RadioGroup) activity.findViewById(R.id.group_currency)).getCheckedRadioButtonId());
                 assertEquals(12345.67, activity.getIntent()
-                        .getDoubleExtra(SavingsCalculationService.EXTRA_INCOME, 0), 0);
+                        .getDoubleExtra(SavingsCalculationExecutor.EXTRA_INCOME, 0), 0);
                 assertEquals(0.25, activity.getIntent()
-                        .getDoubleExtra(SavingsCalculationService.EXTRA_SHARE, 0), 0);
+                        .getDoubleExtra(SavingsCalculationExecutor.EXTRA_SHARE, 0), 0);
             });
         }
     }

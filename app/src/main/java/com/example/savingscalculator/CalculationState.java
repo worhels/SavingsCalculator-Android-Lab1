@@ -1,7 +1,7 @@
 package com.example.savingscalculator;
 
 public final class CalculationState {
-    public enum Status { IDLE, LOADING, SUCCESS, ERROR }
+    public enum Status { IDLE, LOADING, SUCCESS, ERROR, CANCELLED }
 
     public final String requestId;
     public final Status status;
@@ -46,5 +46,10 @@ public final class CalculationState {
                                   double share, String message) {
         return new CalculationState(requestId, Status.ERROR, currency, income, share,
                 0, 0, null, message);
+    }
+
+    static CalculationState cancelled(String requestId, String currency, double income, double share) {
+        return new CalculationState(requestId, Status.CANCELLED, currency, income, share,
+                0, 0, null, null);
     }
 }

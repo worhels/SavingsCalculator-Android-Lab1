@@ -21,8 +21,8 @@ public class CurrencyActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_currency);
-        income = getIntent().getDoubleExtra(SavingsCalculationService.EXTRA_INCOME, Double.NaN);
-        share = getIntent().getDoubleExtra(SavingsCalculationService.EXTRA_SHARE, Double.NaN);
+        income = getIntent().getDoubleExtra(SavingsCalculationExecutor.EXTRA_INCOME, Double.NaN);
+        share = getIntent().getDoubleExtra(SavingsCalculationExecutor.EXTRA_SHARE, Double.NaN);
         RadioGroup group = findViewById(R.id.group_currency);
         if (savedInstanceState != null) currency = savedInstanceState.getString(STATE_CURRENCY, "USD");
         group.check("EUR".equals(currency) ? R.id.radio_eur : R.id.radio_usd);
@@ -38,18 +38,12 @@ public class CurrencyActivity extends AppCompatActivity {
             }
             currency = selected == R.id.radio_usd ? "USD" : "EUR";
             String requestId = UUID.randomUUID().toString();
-            CalculationRepository.getInstance().begin(requestId, currency, income, share);
-            Intent service = new Intent(this, SavingsCalculationService.class)
-                    .putExtra(SavingsCalculationService.EXTRA_REQUEST_ID, requestId)
-                    .putExtra(SavingsCalculationService.EXTRA_INCOME, income)
-                    .putExtra(SavingsCalculationService.EXTRA_SHARE, share)
-                    .putExtra(SavingsCalculationService.EXTRA_CURRENCY, currency);
-            startService(service);
+            CalculationRepository.getInstance().calculate(this, requestId, currency, income, share);
             Intent result = new Intent(this, ResultActivity.class)
                     .putExtra(EXTRA_REQUEST_ID, requestId)
                     .putExtra(EXTRA_CURRENCY, currency)
-                    .putExtra(SavingsCalculationService.EXTRA_INCOME, income)
-                    .putExtra(SavingsCalculationService.EXTRA_SHARE, share);
+                    .putExtra(SavingsCalculationExecutor.EXTRA_INCOME, income)
+                    .putExtra(SavingsCalculationExecutor.EXTRA_SHARE, share);
             button.setEnabled(false);
             startActivity(result);
         });

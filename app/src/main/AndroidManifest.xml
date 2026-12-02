@@ -24,9 +24,6 @@
         <activity android:name=".IncomeActivity" android:exported="false" />
         <activity android:name=".CurrencyActivity" android:exported="false" />
         <activity android:name=".ResultActivity" android:exported="false" />
-        <service
-            android:name=".SavingsCalculationService"
-            android:exported="false" />
     </application>
 
 </manifest>

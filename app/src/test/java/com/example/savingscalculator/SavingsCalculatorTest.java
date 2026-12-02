@@ -33,6 +33,18 @@ public class SavingsCalculatorTest {
         assertNotEquals(60000 / 46.0, result.purchasedCurrency, 1e-5);
     }
 
+    @Test public void variantFourteenControlExampleMatchesExpectedValues() {
+        SavingsCalculator.Result result = SavingsCalculator.calculate(11111, 0.11, 40, 42);
+
+        assertEquals(133332.00, result.annualIncome, 0.01);
+        assertEquals(14666.52, result.currencySpending, 0.01);
+        assertEquals(357.06, result.purchasedCurrency, 0.01);
+        assertEquals(14996.71, result.currencyValue, 0.01);
+        assertEquals(118665.48, result.remainingHryvnias, 0.01);
+        assertEquals(133662.19, result.total, 0.01);
+        assertEquals(330.19, result.financialResult, 0.01);
+    }
+
     @Test public void rejectsInvalidInputs() {
         for (double value : new double[]{0, -1, Double.NaN, Double.POSITIVE_INFINITY,
                 Double.NEGATIVE_INFINITY}) {

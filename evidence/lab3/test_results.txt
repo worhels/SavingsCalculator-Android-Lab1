@@ -1,0 +1,7 @@
+Проєкт: SavingsCalculator, варіант 14
+Фінальний прогін: 2026-12-02
+Команда: .\gradlew.bat --no-configuration-cache --max-workers=1 assembleDebug testDebugUnitTest connectedDebugAndroidTest
+Unit tests: 15 passed, 0 failed, 0 skipped.
+Instrumented tests на Medium_Phone_API_37.0: 7 passed, 0 failed, 0 skipped.
+Разом: 22 passed, 0 failed, 0 skipped.
+Додатково: контрольні дані M=11111, p=0.11 фактично введены; получены результаты USD и EUR; значения сверены с формулами и `assets/exchange_rates.txt`; реальный Logcat показывает расчёт на `savings-calculation-1` и публикацию результата в main thread.
